@@ -1,0 +1,13 @@
+node_modules/
+public/vendor/
+.wrangler/
+.env*
+.dev.vars*
+.DS_Store
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.mp4
+*.mov
+*.backup.json

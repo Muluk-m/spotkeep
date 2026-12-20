@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <title>放哪儿了 · Spotkeep</title>
+  <link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <b><i>⌖</i> 放哪儿了</b><button id="library">清单</button>
+    </header>
+    <div class="search">
+      <svg
+        width="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" /></svg
+      ><input
+        id="query"
+        aria-label="搜索物品"
+        type="search"
+        placeholder="想找什么？"
+        enterkeyhint="search"
+      /><button class="primary" id="add" aria-label="添加照片">＋</button>
+    </div>
+    <div id="intro">
+      <h1>拍下它，下一次就能找到。</h1>
+      <p>选一张照片，在本机识别并勾选想记住的东西。</p>
+      <button class="primary" id="start">选择照片</button
+      ><button id="try">体验示例</button>
+    </div>
+    <div id="matches" aria-live="polite"></div>
+  </main>
+  <dialog id="review">
+    <header><b id="heading">录入清单</b><button id="exit">取消</button></header>
+    <div id="body">
+      <div class="row">
+        <button id="previous" aria-label="上一张">‹</button
+        ><span id="page"></span><button id="next" aria-label="下一张">›</button>
+      </div>
+      <div id="stage">
+        <img id="photo" alt="待核对照片" draggable="false" />
+        <div id="rect" hidden></div>
+      </div>
+      <p id="tip"></p>
+      <input
+        id="place"
+        placeholder="位置（可选，如书桌左边抽屉）"
+        aria-label="位置"
+        maxlength="60"
+      />
+      <div class="row">
+        <button id="draw">＋ 框选物品</button><button id="all">取消全选</button
+        ><button id="remove">移除照片</button>
+      </div>
+      <div class="row" id="controls">
+        <button id="filter">仅看未选</button><small id="count"></small
+        ><button id="undo">撤销选择</button>
+      </div>
+      <div id="list"></div>
+    </div>
+    <footer>
+      <div class="row">
+        <button id="backup">导出已保存</button
+        ><button id="restore">导入备份</button>
+      </div>
+      <button class="primary" id="commit">保存</button>
+    </footer>
+  </dialog>
+  <input type="file" accept="image/*" multiple hidden id="files" />
+  <input type="file" accept=".json" hidden id="json" />
+  <div role="status" hidden id="status"></div>
+  <script type="module" src="app.js"></script>
+</html>

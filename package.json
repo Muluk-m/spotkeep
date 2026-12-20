@@ -1,0 +1,13 @@
+{
+  "name": "spotkeep",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1 --directory public",
+    "deploy": "wrangler pages deploy public --branch main"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.32"
+  }
+}
